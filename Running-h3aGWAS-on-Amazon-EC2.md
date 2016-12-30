@@ -8,21 +8,21 @@
 Something like this should be put in the nextflow config file
 
 
-> aws {
->     accessKey ='AAAAAAAAAAAAAAAAA'
->     secretKey = 'jaghdkGAHHGH13hg3hGAH18382GAJHAJHG11'
->     region    ='eu-west-1'
-> }
+    aws {
+     accessKey ='AAAAAAAAAAAAAAAAA'
+     secretKey = 'jaghdkGAHHGH13hg3hGAH18382GAJHAJHG11'
+     region    ='eu-west-1'
+    }
 
-> cloud {
->             ...
->             ...
->             ... other options
->             imageId = "ami-94c9ebe7"      // AMI which has cloud-init installed
->             sharedStorageId   = "fs-XXXXXXXXX"   // Set a common mount point for images
->             sharedStorageMount = "/mnt/shared 
-> 	    subnetId = "subnet-XXXXXXX" 
-> }
+    cloud {
+             ...
+             ...
+             ... other options
+             imageId = "ami-94c9ebe7"      // AMI which has cloud-init installed
+             sharedStorageId   = "fs-XXXXXXXXX"   // Set a common mount point for images
+             sharedStorageMount = "/mnt/shared 
+   	     subnetId = "subnet-XXXXXXX" 
+    }
 
 2. Create the cloud. For the simple example, you only need to have one machine. If you have many, big files adjust accordingly.
 
