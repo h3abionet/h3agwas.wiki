@@ -1,10 +1,16 @@
-![witsgwas_banner2](https://cloud.githubusercontent.com/assets/8364031/9582190/13b1e182-5004-11e5-9336-8c030414e4bc.png)
 
-witsGWAS is a simple human GWAS analysis workflow built at the [Sydney Brenner Institute](http://www.wits.ac.za/academic/research/sbimb/20747/wits_bioinformatics.html) for data quality control (QC) and basic association testing. It takes away the need for having to enter individual commands at the unix prompt and rather organizes GWAS tasks sequentially (facilitated via [Ruffus](http://www.ruffus.org.uk/)) for submission to a distributed PBS Torque cluster (managed via [Rubra](https://github.com/bjpop/rubra)). Furthermore, witsGWAS monitors (using flag files) the progress of jobs/tasks submitted to the cluster on behalf of the user, courteously waiting for one job to finish before sending another one. 
 
-# Dockerized Pipeline
+h3aGWAS is a simple human GWAS analysis workflow built by the [Pan-African Bioinformatics Network for H4 Africa] (http://www.h3abionet.org) for data quality control (QC) and basic association testing. It takes away the need for having to enter individual commands at the unix prompt and rather organizes GWAS tasks sequentially (facilitated via [Nextflow](http://www.nextflow.io/)) for submission to an underlying computing infrastructure. h3aGWAS is highly portable and uses Nextlow's versatile features to be able to run on a variety of infrastructures, just by changing a few parameters. As examples, we have run the workflow on 
+* laptops and servers with and without Docker
+* clusters, with and without Docker
+* a DockerSwarm built using OpenNebula
+* Amazon EC2
+Nextflow supports execution  on all these platforms and more.
 
-The pipeline has been "dockerized", simplifying the setup and execution of the pipeline. Using docker allows the pipeline to be run easily on any platform, since the pipeline is run through the docker container. See the link in the sidebar to the right for more information.
+# Dockerised Pipeline
+
+The pipeline has been dockerised, simplifying the setup and execution of the pipeline. Using docker allows the pipeline to be run easily on any platform, since the pipeline is run through the docker container. See the link in the sidebar to the right for more information. We provide Docker images, so if your computer or cluster supports Docker, you do not need to install any bioinformatics software.
+Some people will not want or be able to use Docker: all the software we use is standard bioinformatics software. We give instructions below on how to install..
 
 #Quick Wiki Navigation
 
