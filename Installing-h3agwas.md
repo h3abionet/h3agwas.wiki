@@ -7,7 +7,7 @@ The h3agwas pipeline can be run in different environments; the requirements diff
 * Running on Amazon EC2.  You need to have Amazon AWS credentials (and a credit card). Our EC2 pipeline uses Docker so this is very easy to run.
 * We have also used Docker swarm. If you have a Docker swarm it's easy to do.
 
-We now expore these in details
+We now explore these in details
 
 # Basic requirements
 
@@ -21,7 +21,25 @@ We now expore these in details
 * Install the scripts
     `git clone https://github.com/h3agwas`
 
-# Running with Docker
+# Installing with Docker
 
-Install docker on your computer(s). See [the Docker documentation](https://docs.docker.com/)
+Install docker on your computer(s). Docker is available on most major platforms.  See [the Docker documentation](https://docs.docker.com/) for installation for your platform
     
+That's it. 
+
+# Installing to run natively
+
+This requires a standard Linux installation or macOS. It requires _bash_ to be available as the shell of the user running the pipeline.
+
+The following code needs to be installed and placed in a directory on the user's PATH.
+
+
+* plink 1.9
+* R (3.3 or later)
+* The following R libraries
+** abc 
+** def
+* LaTeX (easiest is texlive)
+* python 2.7
+* Perl 5.10 or later
+

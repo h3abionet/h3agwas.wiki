@@ -1,8 +1,8 @@
 [[Home]]
 
 **About h3aGWAS**
-* [[What problem does h3aGWAS solve?]]
-* [[h3aGWAS design principles]]
+* [[Goals and use of h3agwas]]
+* [[h3agwas design principles]]
 * [[GWAS theory and steps]]
 
 **Getting started**
