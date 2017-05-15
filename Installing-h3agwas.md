@@ -36,9 +36,6 @@ The following code needs to be installed and placed in a directory on the user's
 
 * plink 1.9
 * R (3.3 or later)
-* The following R libraries
-** abc 
-** def
 * LaTeX (easiest is texlive)
 * python 2.7
 * Perl 5.10 or later
