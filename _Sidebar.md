@@ -14,11 +14,9 @@
 * [[The nextflow config file]]
 * [[The Pipelines]]
 * [[Affy Calling]]
-* [[Illumina QC pipeline]]
 * [[PLINK QC pipeline]]
 * [[Association testing pipeline]]
-* [[Timing of pipeline runs]]
-* [[h3AGWAS cheat sheet]]
+* [[Pipeline options]]
 
 **Extending pipelines**
 
@@ -27,10 +25,6 @@
 
 
 
-**Advanced GWAS topics**
-* [[Advanced association testing]]
-* [[Population structure theory]]
-* [[PCA and Admixture analysis]]
 
 
 **Getting help**

@@ -32,5 +32,5 @@ The spreadsheet has the following columns
 
 If you are using this semi-automated way of producing the config file, remember that to be fully reproducible the config file must be saved too. We suggest making a copy of the spreadsheet template file giving it an appropriate name.
 
-To run the _config-gen_ program, run `java -jar ./config-gen/dist/config-gen.jar nameofspreadsheet`_
+To run the _config-gen_ program, run `java -jar ./config-gen/dist/config-gen.jar nameofspreadsheet > newconfig.config`_
 
