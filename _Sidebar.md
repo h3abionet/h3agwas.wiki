@@ -3,7 +3,6 @@
 **About h3aGWAS**
 * [[Goals and use of h3agwas]]
 * [[h3agwas design principles]]
-* [[GWAS theory and steps]]
 
 **Getting started**
 
@@ -11,7 +10,10 @@
 
 **Running pipelines**
 
-* [[How h3aGWAS pipelines work]]
+* [[Quick Start]]
+* [[The nextflow config file]]
+* [[The Pipelines]]
+* [[Affy Calling]]
 * [[Illumina QC pipeline]]
 * [[PLINK QC pipeline]]
 * [[Association testing pipeline]]
