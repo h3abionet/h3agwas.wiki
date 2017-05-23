@@ -1,15 +1,20 @@
 
-# Introducion
+# Introduction
 
-The nextflow.config file can be used to modify the running of a workflow.  This includes specifiying
+Nextflow uses parameters that are passed to it and contents of a configuration file to guide its behaviour. By default, the configuration file used in _nextflow.config. This includes specifiying
 
 * where the inputs come from and outputs go to;
 * what the parameters of the various programs/steps. For example, in QC you can specify the what missingness cut-offs you want;
 * the mode of operation -- for example, are you running it on a cluster? Using Docker.
 
-To run your workflow, you need to modify the nextflow.config file, and then run nexflow. Remember, that to make your workflow truly reproducible you need to save a copy of the _config_file.
+To run your workflow, you need to modify the nextflow.config file, and then run nexflow. Remember, that to make your workflow truly reproducible you need to save a copy of the _config_ file. For this reason although you can specify many parameters from the command line, we recommend  using the config file since this makes your runs reproducible.  It may be useful to use git or similar tool to archive your config files.
 
 # Specifiying an alternative configuration file
+
+You can use the _-c_ option specify another configuration file
+
+```nextflow run -c data1.config plink-qc.nf```
+
 
 
 
