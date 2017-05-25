@@ -20,6 +20,21 @@ Even for small data sets this can take a very long time (hours)
 # Input 
 
 You require the following input
+* the actual call file from Illumina
+* `vcf_merge_table`
 
-* 
+    Over the years SNPs have been renamed, and merhed. You need to provide this information.
+
+    An example is: https://ftp.ncbi.nlm.nih.gov/snp/organisms/human_9606/database/data/organism_data/RsMergeArch.bcp.gz
+
+* `reference` A FASTA file of the reference genome for the build of your array
+
+    For example, if you are using GrCh37 a good source might be: http://ftp.ensembl.org/pub/release-75/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.75.dna.toplevel.fa
+
+* `dbsnp_all_vcf` : a recent version of dbSNP in VCF format. You will want to download something like ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/VCF/All_20170403.vcf.gz
+
+* `manifest` : the Illumina Manifest file. Download from https://support.illumina.com/downloads.html. You'll want to something like /data/aux/HumanOmni5-4-v1-0-D.csv"
+
+
+
 
