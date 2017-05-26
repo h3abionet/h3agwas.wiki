@@ -203,7 +203,7 @@ Login in the master node using the following command:
 8. _Security considerations_: Note that your Amazon credentials should be kept confidential. Practically this means adding the credentials to your _nextflow.config_ file is a bad idea, especially if you put that under git control or if you share your nextflow scripts. So a better way of handling this is to  put confidential information in a separate file that you don't share. So I have a file called _scott.aws_
 which has the following:
 
-```
+    ```
 
 aws {
     accessKey ='APT3YGD76GNbOP1HSTYU4'
