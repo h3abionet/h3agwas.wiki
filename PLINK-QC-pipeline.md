@@ -62,3 +62,11 @@ Parameters for describing input and output -- these are explained fully above
 *    `pi_hat`:  maximum allowable relatedness
 
 These can be set in the _nextflow.config_ file.
+
+## Performance parameters
+
+There are three parameters that are important control performance
+
+* `plink_process_memory` : specify in MB or GB how much memory your processes that use PLINK require;
+*  ` other_process_memory` : specify how much other processes need;
+*  `max_plink_cores` : specify how many cores your PLINK processes can use. (This is only for those PLINK operations that are parallelisable. Some processes can't be parallelised and our workflow is designed so that for those processes only one core is used).
