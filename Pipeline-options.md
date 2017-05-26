@@ -215,8 +215,7 @@ cloud {
 }
 
 ```
-
-    Then when you create your cloud you say this on your local machine
+Then when you create your cloud you say this on your local machine
 
     `nextflow -c scott.aws cloud create scottcluster -c 5`
 
