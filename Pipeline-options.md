@@ -132,9 +132,9 @@ Nextflow supports execution on Amazon EC2. Of course, you can do your own custom
     Edit the  nextflow config file to add your keys to the _aws_ stanza, as well as changing the AMI ID, sharedStorageID, the mount and subnet ID. *BUT see point 8 below for a better way of doing things*.
     ```
     aws {
-      accessKey ='AAAAAAAAAAAAAAAAA'
-      secretKey = 'raghdkGAHHGH13hg3hGAH18382GAJHAJHG11'
-      region    ='eu-west-1'
+       accessKey ='AAAAAAAAAAAAAAAAA'
+       secretKey = 'raghdkGAHHGH13hg3hGAH18382GAJHAJHG11'
+       region    ='eu-west-1'
     }
 
     cloud {
@@ -146,7 +146,7 @@ Nextflow supports execution on Amazon EC2. Of course, you can do your own custom
              sharedStorageMount = "/mnt/shared 
    	     subnetId = "subnet-XXXXXXX" 
     }
-```
+     ```
 
     Note that the AMI is the H3ABionet AMI ID, which you should use. The other information such as the keys, sharedStorageID and subnetID you have to set to what you have.
 
@@ -158,9 +158,6 @@ Nextflow supports execution on Amazon EC2. Of course, you can do your own custom
     
 
 3.  If successful, you will be given the ID of the headnode of the cluster to log in. You should see a message like,
-
-
-	
 
 ```
 > cluster name: h3agwascloud
@@ -186,8 +183,6 @@ Please confirm you really want to launch the cluster with above configuration [y
 Launching master node -- Waiting for `running` status.. ready.
 Login in the master node using the following command: 
   ssh -i /home/scott/.ssh/id_rsa scott@ec2-54-246-155-85.eu-west-1.compute.amazonaws.com
-
-
 ```
 
 4. ssh into the head node of your Amazon cluster. The EFS is mounted onto `/mnt/shared`. In our example, we will analyse the files _sampleA.{bed,bim,fam}_ in the /mnt/shared/input directory  The  _nextflow_ binary will be found in your home directory.
