@@ -115,7 +115,7 @@ nextflow run plink-qc.nf -profile dockerSwarm
 
 ## Other container services
 
-We hope to support Singularity soon. We are unlikely to support udocker soon [for the reasons discussed here.](https://www.nextflow.io/blog/2016/more-fun-containers-hpc.html) soon.
+We hope to support Singularity soon. We are unlikely to support udocker soon [for the reasons discussed here.](https://www.nextflow.io/blog/2016/more-fun-containers-hpc.html).
 
 
 ## Running on Amazon EC2
@@ -129,9 +129,8 @@ Nextflow supports execution on Amazon EC2. Of course, you can do your own custom
 * you have the ID of your EFS
 * you have the ID of the subnet you will use for your Amazon EC2.
 
-Edit the  nextflow config file to add your keys to the _aws_ stanza, as well as changing the AMI ID, sharedStorageID, the mount and subnet ID. *BUT see point 8 below for a better way of doing things*.
-
-```
+    Edit the  nextflow config file to add your keys to the _aws_ stanza, as well as changing the AMI ID, sharedStorageID, the mount and subnet ID. *BUT see point 8 below for a better way of doing things*.
+    ```
     aws {
       accessKey ='AAAAAAAAAAAAAAAAA'
       secretKey = 'raghdkGAHHGH13hg3hGAH18382GAJHAJHG11'
@@ -149,7 +148,7 @@ Edit the  nextflow config file to add your keys to the _aws_ stanza, as well as 
     }
 ```
 
-Note that the AMI is the H3ABionet AMI ID, which you should use. The other information such as the keys, sharedStorageID and subnetID you have to set to what you have.
+    Note that the AMI is the H3ABionet AMI ID, which you should use. The other information such as the keys, sharedStorageID and subnetID you have to set to what you have.
 
 2. Create the cloud. For the simple example, you only need to have one machine. If you have many, big files adjust accordingly.
 
@@ -195,8 +194,7 @@ Login in the master node using the following command:
 
 5. Run the workflow -- you can run directly from github. The AMI doesn't have any of the bioinformatics software installed. 
 
-
-Specify the docker profile and nextflow will run using Docker, fetching any necessary images.
+    Specify the docker profile and nextflow will run using Docker, fetching any necessary images.
 
     `nextflow run h3abionet/h3agwas --work_dir /mnt/shared --input_pat sampleA --max_plink_cores 2 -profile docker`
 
@@ -224,10 +222,10 @@ cloud {
 }
 ```
 
-Then when you create your cloud you say this on your local machine
+    Then when you create your cloud you say this on your local machine
 
-`nextflow -c scott.aws cloud create scottcluster -c 5`
+    `nextflow -c scott.aws cloud create scottcluster -c 5`
 
-Note there are two uses of `-c`. The positions of these arguments are crucial. The first is an argument to _nextflow_ itself and gives a configuration file to nextflow to use. The second is an argument to _cloud create_ which says how many nodes should be created. 
+    Note there are two uses of `-c`. The positions of these arguments are crucial. The first is an argument to _nextflow_ itself and gives a configuration file to nextflow to use. The second is an argument to _cloud create_ which says how many nodes should be created. 
 
-The _scott.aws_ file is not shared or put under git control. The _nextflow.config_ can be because there is not private information.
+    The _scott.aws_ file is not shared or put under git control. The _nextflow.config_ can be because there is not private information.
