@@ -22,3 +22,43 @@ We expect that most users will run the pipeline giving as input PLINK 1.9 bed, b
 
 ## Illumina TOP/BOTTOM format
 
+If your data is given in Illumina TOP/BOTTOM format, then this option can be used.
+You need to run the workflow with the `--topbot` option, for example
+
+```nextflow run plink-qc.nf --topbot```
+
+The details of the other options that must be set can be found in [[Converting-from-Illumina-Top-Bottom]].
+
+The conversion from TOP/BOTTOM format is very time-consuming. Since the the `plink-qc.nf` is likely to run several times, we recommend that it is better to run the `topbottom.nf` workflow separately to do the conversion and then run the `plink-qc.nf` workflow.
+
+# Overview of the workflow
+
+The QC process consists of:
+
+* removing duplicate markers (typically if there are tri-allelic SNPs);
+* indentifying indviduals for whom there is discordant sex information;
+* removing individuals with too high missingness or excessive heterozygosity;
+* detecting whether there are any related individuals and removing enough to ensure that there are not related pairs;
+* removing SNPs with too low MAF, or too high missingness, or anomalous HWE, or SNPs where there is a high differential missingness between cases and controls;
+* a PCA of the resultant data is computed;
+* a detailed report of the QC process is done.
+
+#Parameters
+
+The following parameters can be set
+
+##  QC Paramters
+
+Parameters for describing input and output -- these are explained fully above
+
+*  `sexinfo_available`: TRUE or FALSE. If we don't have sex information then we cannot do the check for discordant genotype;
+*  `cut_het_high`: What is the maximum allowable heterozygosity for individualsl;
+*  `cut_het_low`: minimum
+*   `cut_maf `: the minimum minor allele frequency a SNP must have to be included
+*   `cut_diff_miss `: allowable differential missingness between cases and controls;
+*   `cut_geno`: maximum allowable per-SNP mssingness
+*   `cut_mind`: maximum allowable per-individual missingness
+*   `cut_hwe`: minimum allowable per-SNP Hardy-Weinberg Equilibrium p-value 
+*    `pi_hat`:  maximum allowable relatedness
+
+These can be set in the _nextflow.config_ file.
