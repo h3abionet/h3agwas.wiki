@@ -216,7 +216,8 @@ cloud {
 
 ```
 Then when you create your cloud you say this on your local machine
-    `nextflow -c scott.aws cloud create scottcluster -c 5`
+  
+  `nextflow -c scott.aws cloud create scottcluster -c 5`
 
 Note there are two uses of `-c`. The positions of these arguments are crucial. The first is an argument to _nextflow_ itself and gives a configuration file to nextflow to use. The second is an argument to _cloud create_ which says how many nodes should be created. 
 
