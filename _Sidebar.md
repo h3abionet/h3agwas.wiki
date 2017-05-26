@@ -25,12 +25,8 @@
 * [[Create a new pipeline]]
 
 
-
-
-
 **Getting help**
-
-* [[h3aGWAS FAQ]]
+* [[Copyright]]
 * [[User Group]]
 * [[Further reading]]
 
