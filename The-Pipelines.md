@@ -1,9 +1,13 @@
 
-There three pipelines that are available, which  may be run independently. 
+There four pipelines that are available, which  may be run independently. 
 
 * affy-call.nf
 
     This piplines takes raw Affmetrix CEL files and produces PLINK files. This is discussed here [[Affy Calling]]
+
+* topbottom.nf
+
+   This pipeline takes raw calls provided in Illumina TOP/BOTTOM format and converts to PLINK. 
 
 * plink-qc.nf
 
@@ -15,4 +19,4 @@ There three pipelines that are available, which  may be run independently.
      more rigorous analysis. This is discussed here [[Association testing pipeline]]
 
 
-These are discussed below in more detail
+These are discussed below in subsequent section.

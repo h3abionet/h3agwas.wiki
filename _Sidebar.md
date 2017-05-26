@@ -12,12 +12,12 @@
 
 * [[Quick Start]]
 * [[The nextflow config file]]
+* [[Pipeline options]]
 * [[The Pipelines]]
 * [[Affy Calling]]
 * [[Converting from Illumina Top-Bottom]]
 * [[PLINK QC pipeline]]
 * [[Association testing pipeline]]
-* [[Pipeline options]]
 
 **Extending pipelines**
 

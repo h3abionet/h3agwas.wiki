@@ -1,5 +1,5 @@
 
-This section describes the various ways in which the pipeline can be run in different computational environment
+This section describes the various ways in which the pipeline can be run and various options.
 
 # Standard Nextflow options
 

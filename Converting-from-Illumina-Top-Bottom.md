@@ -1,7 +1,7 @@
 
 This workflow is run by 
 
-```nextflow run topbottom.nf"
+```nextflow run topbottom.nf```
 
 and converts from an Illumina TOP/BOTTOM call file. Together with auxiliary input data, this file is first converted into a raw PLINK file and then the PLINK file is aligned to a strand, and then convered into binary PLINK format. This process can take a very long time.
 

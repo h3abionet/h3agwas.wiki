@@ -38,5 +38,10 @@ The following code needs to be installed and placed in a directory on the user's
 * R (3.3 or later)
 * LaTeX (easiest is texlive)
 * python 2.7
-* Perl 5.10 or later
+* Perl 5.10 or later. You need to install several BioPerl libraries
 
+   ```cpan install Bio::DB::Fasta
+         cpan install Bio::DB::Fasta
+         cpan install Text::LevenshteinXS
+         cpan install Data::Printer
+    ```

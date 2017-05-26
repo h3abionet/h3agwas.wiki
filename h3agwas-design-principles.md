@@ -35,10 +35,3 @@ We expect that many of our users will use Docker. However, we recognise that thi
 
 In a later version of the pipeline, we hope to support Singularity.
 
-
-
-
-
-*
-
-
