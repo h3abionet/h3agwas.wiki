@@ -215,7 +215,7 @@ cloud {
             sharedStorageId   = "fs-XXXXXX"   
 	    subnetId = "subnet-XXXXXX" 
 }
-```
+    ```
 
     Then when you create your cloud you say this on your local machine
 
