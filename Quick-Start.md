@@ -12,7 +12,7 @@ The sample data to be used is in the _input_ directory (in PLINK format as _samp
 
 # Running on your local computer 
 
-This requires that all software dependancies have been installed.
+This requires that all software dependancies have been installed.  This wiki assumes you are running nextflow in the main directory of the _h3agwas_ repo.
 
 `nextflow run  plink-qc.nf`
 
