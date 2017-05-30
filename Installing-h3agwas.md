@@ -19,7 +19,7 @@ We now explore these in details
 
     `curl -fsSL get.nextflow.io | bash`
 * Install the scripts
-    `git clone https://github.com/h3agwas`
+    `git clone https://github.com/h3abionet/h3agwas`
 
 # Installing with Docker
 
