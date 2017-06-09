@@ -26,6 +26,7 @@
 
 
 **Getting help**
+* [[FAQ]]
 * [[Copyright]]
 * [[User Group]]
 * [[Further reading]]
