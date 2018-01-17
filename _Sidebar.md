@@ -8,16 +8,21 @@
 
 * [[Installing h3aGWAS]]
 
-**Running pipelines**
+**The GWAS QC pipeline**
 
 * [[Quick Start]]
 * [[The nextflow config file]]
 * [[Pipeline options]]
-* [[The Pipelines]]
-* [[Affy Calling]]
-* [[Converting from Illumina Top-Bottom]]
 * [[PLINK QC pipeline]]
+
+** Association Testing **
+
 * [[Association testing pipeline]]
+
+**Converting from Illumina TOP/BOTTOM format**
+
+* [[Converting from Illumina Top-Bottom]]
+
 
 **Extending pipelines**
 

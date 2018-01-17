@@ -7,7 +7,10 @@ and the various parameters to be used are specified in the
 _nextflow.config_ file.  The details will be explained in another
 section.
 
-The sample data to be used is in the _input_ directory (in PLINK format as _sampleA.bed_, _sampleA.bim_, _sampleA.fam_). The default _nextflow.config_ file uses this, and so you can run the workflow through with this example.
+The sample data to be used is in the _input_ directory (in PLINK
+format as _sampleA.bed_, _sampleA.bim_, _sampleA.fam_). The default
+_nextflow.config_ file uses this, and so you can run the workflow
+through with this example.
 
 
 # Running on your local computer 
@@ -16,7 +19,8 @@ This requires that all software dependancies have been installed.
 
 `nextflow run  plink-qc.nf`
 
-The workflow runs and output goes to the _output_ directory. In the _sampleA.pdf_ file, a record of the analysis can be found.
+The workflow runs and output goes to the _output_ directory. In the
+_sampleA.pdf_ file, a record of the analysis can be found.
 
 In order, to run the workflow on another PLINK data set, say _mydata.{bed,bim,fam}_, say
 

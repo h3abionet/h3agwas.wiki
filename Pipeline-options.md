@@ -15,7 +15,7 @@ Almost all the workflow options that are in the _nextflow.config_ file can also 
 
 ```nextflow run plink-qc.nf   --cut_miss  0.04```
 
-sets the maximim allowable per-SNP misisng to 4%. However, this should only be used when debugging and playing round. Rather, keep the options in the a config file that you save. By putting options on the command line you reduce reproducibility. (Using the parameters that change the mode of the running -- e.g. whether using docker or whether to produce a time line only affects time taken and auxiliary data rather than the substantive results).
+sets the maximim allowable per-SNP misisng to 4%. However, this should only be used when debugging and playing round. Rather, keep the options in the auxiliary config file that you save. By putting options on the command line you reduce reproducibility. (Using the parameters that change the mode of the running -- e.g. whether using docker or whether to produce a time line only affects time taken and auxiliary data rather than the substantive results).
 
 
 ## Partial execution and resuming execution
@@ -83,7 +83,7 @@ Then you can run by saying
 nextflow run plink-qc.nf -profile pbs
 ```
 
-If you are using another scheduler, the changes should be straight-forward. For example, to run using SLURN, add a stanza like within the _profile_environment of the _nextflow.config_ file 
+If you are using another scheduler, the changes should be straight-forward. For example, to run using SLURM, add a stanza like within the _profile_environment of the _nextflow.config_ file 
 
 ```
     slurm {
@@ -217,8 +217,8 @@ cloud {
 ```
 Then when you create your cloud you say this on your local machine
   
-  `nextflow -c scott.aws cloud create scottcluster -c 5`
+  `nextflow -c scott.aws -c run10.config cloud create scottcluster -c 5`
 
 Note there are two uses of `-c`. The positions of these arguments are crucial. The first is an argument to _nextflow_ itself and gives a configuration file to nextflow to use. The second is an argument to _cloud create_ which says how many nodes should be created. 
 
-The _scott.aws_ file is not shared or put under git control. The _nextflow.config_ can be because there is not private information.
+The _scott.aws_ file is not shared or put under git control. The _nextflow.config_ and _run10.config_ files can be archived, put under git control and so on because you _want_ to share and archive this information with o thers.

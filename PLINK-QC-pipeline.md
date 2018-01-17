@@ -5,13 +5,7 @@ The Nextflow script file is called *plink-qc.nf*. This could be called, for exam
 
 The output of the QC is a set of PLINK files that can be used for GWAS, as well as PDF report that describes the QC steps.
 
-# Input 
-
-There are two possible inputs to this pipeline: a set of PLINK files, or the calls in
-Illumina TOP/BOTTOM format.
-
-
-## PLINK format
+# Input :  PLINK format
 
 We expect that most users will run the pipeline giving as input PLINK 1.9 bed, bim and fam filess. In this mode, the pipeline is capable of doing QC on any number of input file sets. The key Nextflow parameters to set are:
 
@@ -22,20 +16,13 @@ We expect that most users will run the pipeline giving as input PLINK 1.9 bed, b
 
 ## Illumina TOP/BOTTOM format
 
-If your data is given in Illumina TOP/BOTTOM format, then this option can be used.
-You need to run the workflow with the `--topbot` option, for example
-
-```nextflow run plink-qc.nf --topbot```
-
-The details of the other options that must be set can be found in [[Converting-from-Illumina-Top-Bottom]].
-
-The conversion from TOP/BOTTOM format is very time-consuming. Since the the `plink-qc.nf` is likely to run several times, we recommend that it is better to run the `topbottom.nf` workflow separately to do the conversion and then run the `plink-qc.nf` workflow.
-
+If your data comes from Illumina as a genotyping report, we have a separate pipeline which can be used to do the conversion.
+The details of the other options that must be set can be found in [[Converting-from-Illumina-Top-Bottom]]. The conversion from TOP/BOTTOM format is very time-consuming.
 # Overview of the workflow
 
 The QC process consists of:
 
-* removing duplicate markers (typically if there are tri-allelic SNPs);
+* removing duplicate markers;
 * indentifying indviduals for whom there is discordant sex information;
 * removing individuals with too high missingness or excessive heterozygosity;
 * detecting whether there are any related individuals and removing enough to ensure that there are not related pairs;
@@ -52,6 +39,7 @@ The following parameters can be set
 Parameters for describing input and output -- these are explained fully above
 
 *  `sexinfo_available`: TRUE or FALSE. If we don't have sex information then we cannot do the check for discordant genotype;
+*  `f_low_male` and `f_hi_female`. Discordant sex genotype is done on the X-chromosome using the non-recombining parts. F, the in-breeding coefficient of the X-chromosome is computed. If F is above `f_low_male`, the individual is predicted to be male; if F is below `f_hi_female`, the individual is predicted to be female. Anyone in between is flagged. These cut-off values are arbitrary and especially in large samples you are likely to find a range of F values. However, a large number of discrepant values probably indicates a sample mishandle error.  The PLINK default values (0.8 and 0.2) are the default parameters of the pipeline.
 *  `cut_het_high`: What is the maximum allowable heterozygosity for individualsl;
 *  `cut_het_low`: minimum
 *   `cut_maf `: the minimum minor allele frequency a SNP must have to be included
@@ -59,13 +47,21 @@ Parameters for describing input and output -- these are explained fully above
 *   `cut_geno`: maximum allowable per-SNP mssingness
 *   `cut_mind`: maximum allowable per-individual missingness
 *   `cut_hwe`: minimum allowable per-SNP Hardy-Weinberg Equilibrium p-value 
-*    `pi_hat`:  maximum allowable relatedness
+*   `pi_hat`:  maximum allowable relatedness
+*   `batch`: if you want to do QC at a batch level, you need to specify a file with the batch information. This should be a standard PLINK phenotype file (with labels as the first line). If you specify "false" or 0, then no batch-analysis is done. Typically batch information relates to the batches in which samples were genotyped is not intrinsic to the data (e.g. you genotype the first 2500 samples that are available).
+*   `batch_col`: the column label of the file to be used.
+*   `phenotype`: default is 'false'. If you are doing batch analysis you may wish to show how different sub-groups perform in QC with respect to the batch. You will then specify a PLINK-style phenotype file (with labels as the first name).  For example, if you have a multi-site project, you may choose to use the site information as a phenotype. Other possibilities are sex and self-identified group. If you specify "false" or 0, no categorisation will be done.
+* `pheno_col` is the column label of the column in  the phenotype file which should be used.
+*  `case_control` : This is the name of a PLINK-style phenotype file with labels in the first line. This is a compulsory parameter. The QC process uses the case/control status of individuals. A principal component analysis is done. We do not expect typically overall that there will be difference between cases and controls. The PC-analysis tests that this is so. Of course, you need to apply your mind to the result as YMMV. If your study has several case/control categories, choose an appropriate one that will give insight. If you only have continuous measures (e.g., BMI), then discretise and make an artificial case-control category. Remember, this is for QC purposes not to find interesting biology.
+* `case_control_col`: this is the label of the column.
 
-These can be set in the _nextflow.config_ file.
+Several of the above parameters make reference to a phenotype file. Of course, these can be to the same phenotype file, but probably using different columns.
+
+
 
 ## Performance parameters
 
-There are three parameters that are important control performance
+There are three parameters that are important control performance. You probably won't need to change this, but feel free.
 
 * `plink_process_memory` : specify in MB or GB how much memory your processes that use PLINK require;
 *  ` other_process_memory` : specify how much other processes need;

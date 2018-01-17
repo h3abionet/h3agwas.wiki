@@ -5,35 +5,46 @@ This workflow is run by
 
 and converts from an Illumina TOP/BOTTOM call file. Together with auxiliary input data, this file is first converted into a raw PLINK file and then the PLINK file is aligned to a strand, and then convered into binary PLINK format. This process can take a very long time.
 
-This workflow is also integrated as an option in the main `plink-qc.nf` workflow and can be called with the right parameters. However, because it takes a really long time we've ffactored it out because in our experience in most cases the QC workflow will run many times as you tweak parameters but you'll probably only want to do the conversion once. Now, in principle this isn't necessary because with the _-resume_ flag Nextflow is brilliant at detecting what parts of the of the workflow need to be re-run. But it's easy to forget to put the flag in and you'll then recompute everything. 
-
-So our recommended behaviour is run the conversion separately, produce your PLINK files and then run the `plink-qc.nf` workflow.
 
 This process is expensive because:
 
 * the top/bottom file is a very bulky and inefficient format
-* we convert first to PLINK using the ineffienct lgen format
-* then we align the a single strand using the reference genome
+* we convert first to PLINK using the inefficenct PED format
 
-Even for small data sets this can take a very long time (hours)
+As an example, on a 2.5m SNP-chip with 10k individuals, you are looking at over 200 CPU-hours.
+
+17 January 2017: this code has been completely reworked to make it more efficient and with fewer dependancies. But it is also less  powerful. There is other code, such as Don Armstrong's code and another option is the unofficially supported Illumina code https://github.com/Illumina/GTCtoVCF.  You can go back to the older code
 
 # Input 
 
 You require the following input
-* the actual call file from Illumina
-* `vcf_merge_table`
+* the actual call files from Illumina
+* `input_dir`: the directories where the Illumina genotyping reports can be found. Unix-style globs allowed
 
-    Over the years SNPs have been renamed, and merhed. You need to provide this information.
+e.g. `params.input_dir = "/project/HumCVD/Batches/Batch*/Batch*Reports/"`
 
-    An example is: https://ftp.ncbi.nlm.nih.gov/snp/organisms/human_9606/database/data/organism_data/RsMergeArch.bcp.gz
+* `input_pat`. The files that inside these directories.
 
-* `reference` A FASTA file of the reference genome for the build of your array
+e.g. `params.input_pat = "*gtReport*.csv.gz"`
 
-    For example, if you are using GrCh37 a good source might be: http://ftp.ensembl.org/pub/release-75/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.75.dna.toplevel.fa
+* `output`: the base name of the PLINK output file
 
-* `dbsnp_all_vcf` : a recent version of dbSNP in VCF format. You will want to download something like ftp://ftp.ncbi.nih.gov/snp/organisms/human_9606/VCF/All_20170403.vcf.gz
+e.g. `params.output = "cvd-rawcalls"`
 
-* `manifest` : the Illumina Manifest file. Download from https://support.illumina.com/downloads.html. You'll want to something like /data/aux/HumanOmni5-4-v1-0-D.csv"
+* `manifest`: The chip manifest file. This is crucial. You can find examples here: https://support.illumina.com/downloads.html, but you may have to ask Illumina for the correct vrsion.
+
+* `chipdescription`: this is a standard file produced by Illumina for your chip which contains not only the chromosome/coordinate of each SNP but also the genomic position (measured in centimorgans). If you don't have this -- give the manifest file. All will work except your bim files will not contain genonomic positoin
+
+* `samplesheet`: This is Excel spreadsheet that Illumina provides which details each perfson in the study for whom you have genotyping results. If you don't have it, you can make your own. There are three columns that are important: "Institute Sample Label", "Manifest Gender" and "Batch Comment". These must be there. The _label_ is the ID of the person. In the current workflow this ID is used for both the FID and IID. If you have a family study you may need to manually change the fam file.
+
+* `abbrev`. Default is "1" (yes). The Illumina IDs in the sample ID are typically a long string with Illumina relevant IDs followed by an underscore followed by your own ID. If you have abbrev as 1, tthen the script will attempt to remove the Illumina component. YMMV and you  may have to manually change.
+
+* `output_align`. This can be one of three values: _topbottom_, _dbsnp_ and _ref_. If topbot, the SNPs will be aligned to the Illumnia TOP strand. If dbsnp, the output will be aligned to the dbSNP report, if "ref", the output will be aligned to a given reference strand. In the latter two cases, many of the SNPs will be flipped (e.g. an A/C SNP will become G/T; and A/T SNP will become T/A).
+
+* `strandreport`: This is an Illumina-style strand report. It is not needed if you choose "tobot" above, but it is needed for "dbsnp" or "ref"
+
+* `refererence`: This is the name of a file that gives the reference allele for each SNP on the chip.  This is only useful if the "ref" option is used for `output_align`, and is optional in this case. Note that the difference between aligning and the use of the reference. Aligning will decide which strand of the reference genome as found in the Illumina genotyping teh alleles can be found on. For example, if the genotyping report gives the two options as A and C, aligning checks whether this is A and C on the + strand of the reference genome or (and so will be A and C in the output bim file) or whther this is A and C on the $-$ strand of the reference genome and so should be reported as T and G. This is done using information in the chip manifest file. The second step is to know which allele is the reference allele and which is the alternate allele. 
+
 
 
 
