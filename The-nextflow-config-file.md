@@ -20,11 +20,10 @@ your config files.
 
 # Specifiying an alternative configuration file
 
-You can use the _-c_ option specify another configuration file
+You can use the _-c_ option specify another configuration file in addition to the nextflow.config file
 
 ```nextflow run -c data1.config plink-qc.nf```
 
-# Specifying multiple confguration files
 
 **This is highly recommended.** We recommend that you keep the `nextflow.config` file as static as possible, perhaps not even modifying it from the default config. Then  for any run or data set, have a much smaller config file that only specifies the changes you want made. The base `nextflow.config` file will typically contain config options that are best set by the h3aGWAS developers (e.g., the names of the docker containers) or default GWAS options that are unlikely to change. In your separate config file, you will specify the run-specific options, such as data sets, directories or particular GWAS parameters you want. Both configuration files should be specified. For example, suppose I create a sub-directory within the directory where the nextflow file is (probably called h3agwas). Within the h3agwas directory I keep my nexflow.config file and the nextflow file itself. From the sub-directory, I run the workflow by saying:
 
@@ -47,16 +46,20 @@ The spreadsheet has the following columns
 * A. a brief one-line description of the parameter;
 * B. the name of the parameter as found in the config file;
 * C. the default value that will be used by  the _config-gen_ program if no value specified in column E;
-* D. possibile alternate value the user might consider; 
+* D. possibie alternate value the user might consider; 
 * E. the value that the user wants to use
 
 If you are using this semi-automated way of producing the config file, remember that to be fully reproducible the config file must be saved too. We suggest making a copy of the spreadsheet template file giving it an appropriate name.
+
+You need to enter something into column E.
 
 Remember this creates only the auxiliary config file -- you still need the main file
 
 To run the _config-gen_ program, you would for example say:
 
 `java -jar ./config-gen/dist/config-gen.jar nameofspreadsheet > run10.config`
+
+I suggest editing that by removing any lines you don't want to change.
 
 Then you would run your script by saying
 

@@ -45,6 +45,20 @@ e.g. `params.output = "cvd-rawcalls"`
 
 * `refererence`: This is the name of a file that gives the reference allele for each SNP on the chip.  This is only useful if the "ref" option is used for `output_align`, and is optional in this case. Note that the difference between aligning and the use of the reference. Aligning will decide which strand of the reference genome as found in the Illumina genotyping teh alleles can be found on. For example, if the genotyping report gives the two options as A and C, aligning checks whether this is A and C on the + strand of the reference genome or (and so will be A and C in the output bim file) or whther this is A and C on the $-$ strand of the reference genome and so should be reported as T and G. This is done using information in the chip manifest file. The second step is to know which allele is the reference allele and which is the alternate allele. 
 
+# Output
+
+The output are a set of PLINK files (bed, bim, fam, log).
+
+In addition, there may be a file with a _.badsnps_. If you chose to align against the reference genome, these are the SNPs for which the reference allele is inconsistent with the two allele choices in the data. For example, the reference allele is A and the choice of alleles in the data is C/T.  Hopefully this will be a small number (a thousand or so). There are a number of reasons why this may be the case;
+
+* There is a problem in the chip. Chip design and some SNPs are hard to design for. This may result in some SNPs coordinates that mismatch with the probe design, or for which the strand alignment is unclear.
+* There is a problem with the reference file you provided.
+
+Possible ways forward:
+* if you have tens of thousands of such SNPs, then there's a problem which must be resolved.
+* if you have one or two thousand or less, then for population structure studies, just remove the SNPs from the data.
+* if you are doing a GWAS, you can leave them in but if you find interesting matches check carefully whether the SNP is on this list. If it is you need to be carefully study the SNP (looking at the reference genome, strand file, etc to see why it mismatched and looking at the image files).
+* if you are doing imputation from the data, it's probably best to remove them unless you have a specific need for a particular SNP.
 
 
 
