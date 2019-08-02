@@ -18,6 +18,7 @@
 * [[Converting from Illumina Top-Bottom]]
 * [[PLINK QC pipeline]]
 * [[Association testing pipeline]]
+* [[Post-GWAS analysis]]
 
 **Extending pipelines**
 
