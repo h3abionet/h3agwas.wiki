@@ -1,4 +1,6 @@
-# Welcome to the h3agwas wiki!
+# wiki is not update, you can find some example on https://github.com/h3abionet/h3agwas-examples
+
+## Welcome to the h3agwas wiki!
 
 
 This wiki covers the following topics
